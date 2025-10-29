@@ -55,7 +55,10 @@
                             <a href="{{route('product.previous')}}" class="boxed-btn black">Previos Orders</a>
 						</div>
 					</div>
+                    <div class="mt-3">
+                        <img src="data:image/svg+xml;base64,{{ base64_encode($qrcode) }}" alt="QR Code">
 
+                    </div>
 				</div>
 			</div>
 		</div>

@@ -8,6 +8,10 @@ use App\Models\Product;
 use App\Models\Review;
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
+use SimpleSoftwareIO\QrCode\QrCodeServiceProvider;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+
+
 
 class FirstController extends Controller
 {
@@ -67,6 +71,9 @@ class FirstController extends Controller
     public function getCart(){
         $users = auth()->user()->id;
         $carts = Cart::with('Product')->where('user_id' , $users)->get();
-        return view('cart', ['carts' => $carts]);
+        $data = 'https://github.com/Jeemyy';
+        $qr = QrCode::size(100)->generate($data);
+        // dd($qr);
+        return view('cart', ['carts' => $carts , 'qrcode' => $qr]);
     }
 }

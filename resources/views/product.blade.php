@@ -19,7 +19,7 @@
 						<div class="product-image">
 							<a href="{{route('product.single', $item->id)}}"><img src="{{url($item->imagepath)}}" style="min-height: 250px; max-height: 250px !important" alt=""></a>
 						</div>
-						<h3>{{$item->name}}</h3>
+						<h3>{{session('local') == 'en'? $item->name: $item->nameAR}}</h3>
 						<p class="product-price"><span>{{$item->quantity}}</span> {{$item->price}}$ </p>
                         <div>
                             <a href="{{route('cart.add', $item->id)}}" class="cart-btn">

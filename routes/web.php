@@ -12,6 +12,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductImageController;
 use App\Http\Middleware\Customauth;
 use App\Http\Middleware\SetLocal;
+use App\Http\Middleware\CheckRole;
 use GuzzleHttp\Psr7\Request;
 
 // Route::get('/', function () {
@@ -54,7 +55,8 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 
 Route::get('/', [FirstController::class, 'MainPage'])->name('mainpage');
-Route::get('/product/{catid?}', [FirstController::class, 'ProductPage'])->name('product.id')->middleware(Customauth::class);
+// Route::get('/product/{catid?}', [FirstController::class, 'ProductPage'])->name('product.id')->middleware(Customauth::class);
+Route::get('/product/{catid?}', [FirstController::class, 'ProductPage'])->name('product.id');
 Route::get('category', [FirstController::class, 'CategoryPage']);
 
 Route::get('/addProduct', [ProductController::class, 'addProduct'])->name('add.product')->middleware('auth');
@@ -97,3 +99,18 @@ Route::post('/lang/{local}', function($local){
     session()->put('local' , $local);
     return redirect()->back();
 })->name('goBack');
+
+
+// Route for Check if user is a an User Or Admin Or Sales Team
+
+Route::get('/admin', function(){
+    return 'welcome to an Admin DashBoard';
+})->middleware('checkRole:admin,sales');
+
+Route::get('/admin/user', function(){
+    return 'only USer';
+});
+
+Route::get('/admin/index', function(){
+    return 'welcome to an Admin DashBoard';
+})->middleware('checkRole:admin');

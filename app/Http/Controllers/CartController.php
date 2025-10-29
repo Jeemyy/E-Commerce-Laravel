@@ -11,6 +11,9 @@ use App\Models\User;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use App\Models\Category;
+use SimpleSoftwareIO\QrCode\QrCodeServiceProvider;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+
 
 class CartController extends Controller
 {
